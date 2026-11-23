@@ -1,4 +1,6 @@
 package ui;
 
-public class MovieMenu {
+public class MovieMenu
+{
+
 }
