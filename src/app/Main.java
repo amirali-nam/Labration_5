@@ -7,7 +7,7 @@ public class Main
 {
     public static void main(String[] args)
     {
-        Movie mv = new Movie();
+//        Movie mv = new Movie();
         MovieMenu mM = new MovieMenu();
 
         mM.askUser();

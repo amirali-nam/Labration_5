@@ -9,7 +9,7 @@ public class Movie
 
 
 
-    public Movie(String title, int review, String movie)
+    public Movie(String title, int review)
     {
      this.title=title;
      this.review=review;
