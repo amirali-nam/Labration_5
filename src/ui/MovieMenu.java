@@ -34,7 +34,7 @@ public class MovieMenu
             case 1:
 
                 System.out.print("Enter a key word: ");
-                sc.next();
+                sc.nextLine();
                 keyWord = filterString();
 
                 break;
@@ -62,7 +62,7 @@ public class MovieMenu
 
         while(!(sc.hasNextInt()))
         {
-            sc.next();
+            sc.nextLine();
             System.out.println("invalid option");
 
         }
@@ -71,7 +71,7 @@ public class MovieMenu
     }
 
     /**
-     * this is a filter for Strings that user can not write a number instead!
+     * this is input for Strings !
      *
      * @return input
      */
