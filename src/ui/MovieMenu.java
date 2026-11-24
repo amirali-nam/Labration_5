@@ -5,6 +5,8 @@ import java.util.Scanner;
 public class MovieMenu
 {
     private int choice;
+    private String keyWord;
+    private int numberReview;
     private Scanner sc = new Scanner(System.in);
 
 
@@ -22,23 +24,22 @@ public class MovieMenu
         System.out.println("_______________________");
         System.out.println("4. Close program!");
 
-        choice = filter();
+        choice = filterInt();
 
-        while(!(choice>=1 && choice<=4))
-        {
-            System.out.println("invalid option");
-            choice = filter();
-        }
-
+        filterInt1();
 
 
         switch (choice)
         {
             case 1:
-                System.out.println("Search Title");
+
+                System.out.print("Enter a key word: ");
+                keyWord = filterString();
+
                 break;
             case 2:
-                System.out.println("Search review score");
+                System.out.print("Enter minumum review score (1 - 5): ");
+                numberReview = filterInt();
                 break;
             case 3:
                 System.out.println("Add Movie");
@@ -46,11 +47,10 @@ public class MovieMenu
             case 4:
                 System.out.println("Close program!");
                 break;
-            default:
-                System.out.print("Fake answer!! ");
+
         }
     }
-    private int filter()
+    private int filterInt()
     {
 
         while(!(sc.hasNextInt()))
@@ -61,5 +61,25 @@ public class MovieMenu
         }
 
         return sc.nextInt();
+    }
+    private String filterString()
+    {
+        while (!(sc.hasNextLine()))
+        {
+            sc.next();
+            System.out.println("invalid option");
+
+        }
+        return sc.nextLine();
+    }
+    private int filterInt1()
+    {
+        while(!(choice>=1 && choice<=4))
+
+        {
+            System.out.println("invalid option");
+            choice = filterInt();
+        }
+        return filterInt();
     }
 }
