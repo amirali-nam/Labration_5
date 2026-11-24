@@ -13,17 +13,17 @@ public class Movie
 
     public String getTitle()
     {
-        return this.title=title;
+        return title;
     }
 
     public int getReview()
     {
-        return this.review=review;
+        return review;
     }
 
     public String getMovie()
     {
-        return this.movie=movie;
+        return movie;
     }
 
     public int getChoice()
