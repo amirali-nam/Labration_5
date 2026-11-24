@@ -34,6 +34,7 @@ public class MovieMenu
             case 1:
 
                 System.out.print("Enter a key word: ");
+                sc.next();
                 keyWord = filterString();
 
                 break;
@@ -50,6 +51,12 @@ public class MovieMenu
 
         }
     }
+
+    /**
+     * this is a filter for numbers!, that user can not write a word instead.
+     *
+     * @return input
+     */
     private int filterInt()
     {
 
@@ -62,6 +69,12 @@ public class MovieMenu
 
         return sc.nextInt();
     }
+
+    /**
+     * this is a filter for Strings that user can not write a number instead!
+     *
+     * @return input
+     */
     private String filterString()
     {
         while (!(sc.hasNextLine()))
@@ -72,6 +85,12 @@ public class MovieMenu
         }
         return sc.nextLine();
     }
+
+    /**
+     * this is a filter for numbers between 1-4
+     *
+     * @return choice = that is the input of the user
+     */
     private int filterInt1()
     {
         while(!(choice>=1 && choice<=4))
@@ -80,6 +99,6 @@ public class MovieMenu
             System.out.println("invalid option");
             choice = filterInt();
         }
-        return filterInt();
+        return choice;
     }
 }
