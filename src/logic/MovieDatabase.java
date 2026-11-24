@@ -1,4 +1,6 @@
 package logic;
 
-public class MovieDatabase {
+public class MovieDatabase
+{
+
 }
