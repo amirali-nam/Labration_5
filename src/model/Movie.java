@@ -6,7 +6,14 @@ public class Movie
 {
     private String title;
     private int review;
-    private String movie;
+
+
+
+    public Movie(String title, int review, String movie)
+    {
+     this.title=title;
+     this.review=review;
+    }
 
 
 
@@ -22,9 +29,12 @@ public class Movie
         return review;
     }
 
-    public String getMovie()
+
+
+    @Override
+    public String toString()
     {
-        return movie;
+        return "Title: "+title+" Review score: "+review+"/5";
     }
 
 
