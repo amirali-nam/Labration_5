@@ -24,6 +24,12 @@ public class MovieMenu
 
         choice = filter();
 
+        while(!(choice>=1 && choice<=4))
+        {
+            System.out.println("invalid option");
+            choice = filter();
+        }
+
 
 
         switch (choice)
@@ -47,7 +53,7 @@ public class MovieMenu
     private int filter()
     {
 
-        while(!(choice<=4 && choice>=1))
+        while(!(sc.hasNextInt()))
         {
             sc.next();
             System.out.println("invalid option");
