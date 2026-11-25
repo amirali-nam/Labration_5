@@ -2,9 +2,10 @@ package ui;
 
 import logic.MovieDatabase;
 import model.Movie;
-
 import java.util.List;
 import java.util.Scanner;
+
+
 
 public class MovieMenu
 {
@@ -64,15 +65,14 @@ public class MovieMenu
             case 2:
                 System.out.print("Enter minumum review score (1 - 5): ");
                 numberReview = filterInt();
-                List<Movie> found = dataBase.searchByTitle(numberReview);
+                List<Movie> foundInt = dataBase.searchByReview(numberReview);
 
-
-                if (found.isEmpty())
+                if (foundInt.isEmpty())
                 {
                     System.out.println("No movies found.");
                 } else
                 {
-                    for (Movie movie : found)
+                    for (Movie movie : foundInt)
                     {
                         System.out.println(movie);
                     }
