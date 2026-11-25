@@ -18,6 +18,7 @@ public class Main
         MovieDatabase dataBase = new MovieDatabase(Path.of("movies.txt"));
 
         MovieMenu menu = new MovieMenu(dataBase);
+        menu.start();
 
         menu.askUser();
 

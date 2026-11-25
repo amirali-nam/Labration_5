@@ -2,8 +2,11 @@ package ui;
 
 import logic.MovieDatabase;
 import model.Movie;
+
+import java.io.IOException;
 import java.util.List;
 import java.util.Scanner;
+
 
 
 
@@ -15,7 +18,18 @@ public class MovieMenu
     private Scanner sc = new Scanner(System.in);
     private MovieDatabase dataBase;
 
+    public void start()
+    {
+        try
+        {
+            dataBase.load();
 
+        } catch (IOException e)
+        {
+            System.out.println("Could not read the movie file!!!");
+        }
+
+    }
 
 
 
@@ -79,7 +93,28 @@ public class MovieMenu
                 }
                 break;
             case 3:
-                System.out.println("Add Movie");
+                System.out.print("Title: ");
+                sc.nextLine();
+                String title = filterString();
+
+                System.out.print("Review score (1-5): ");
+                int review = filterInt();
+                while (!(review>=1 && review<=5))
+                {
+                    sc.nextLine();
+                    System.out.println("invalid option");
+                    review = filterInt();
+                }
+
+                dataBase.addMovie(new Movie(title, review));
+
+                try {
+                    dataBase.save();
+                    System.out.println("Movie added!");
+                } catch (IOException e) {
+                    System.out.println("Could not save the movie: " + e.getMessage());
+                }
+
                 break;
             case 4:
                 System.out.println("Close program!");
@@ -137,4 +172,5 @@ public class MovieMenu
         }
         return choice;
     }
+
 }
