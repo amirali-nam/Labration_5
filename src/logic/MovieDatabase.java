@@ -12,6 +12,17 @@ public class MovieDatabase
     private List<Movie> movies = new ArrayList<>();
     private Path filePath;
 
+    /**
+     * this method is for the file path that can be changed in main.java.
+     *
+     * @param filePath this is where the database can be.
+     */
+    public MovieDatabase(Path filePath)
+    {
+        this.filePath = filePath;
+    }
+
+
 
 
     /**
@@ -32,12 +43,12 @@ public class MovieDatabase
         }
     }
 
+
     /**
      * this method saves the movies that the user gives to the database.
      *
      * @throws IOException if the file path did not recognaised give an error.
      */
-
     public void save() throws IOException
     {
         List<String> lines = new ArrayList<>();
@@ -51,15 +62,6 @@ public class MovieDatabase
 
     }
 
-    /**
-     * this method is for the file path that can be changed in main.java.
-     *
-     * @param filePath this is where the database can be.
-     */
-    public MovieDatabase(Path filePath)
-    {
-        this.filePath = filePath;
-    }
 
     /**
      * this method is for adding movies in to the list and (movie.txt) in this case.
@@ -70,6 +72,7 @@ public class MovieDatabase
     {
         movies.add(movie);
     }
+
 
     /**
      * this method is for searchTitles.
@@ -92,6 +95,7 @@ public class MovieDatabase
 
         return result;
     }
+
 
     /**
      * this is for a review search.

@@ -1,6 +1,9 @@
 package ui;
 
 import logic.MovieDatabase;
+import model.Movie;
+
+import java.util.List;
 import java.util.Scanner;
 
 public class MovieMenu
@@ -11,12 +14,13 @@ public class MovieMenu
     private Scanner sc = new Scanner(System.in);
     private MovieDatabase dataBase;
 
+
+
+
+
     public MovieMenu(MovieDatabase dataBase) {
         this.dataBase = dataBase;
     }
-
-
-
 
 
 
@@ -42,11 +46,37 @@ public class MovieMenu
                 System.out.print("Enter a key word: ");
                 sc.nextLine();
                 keyWord = filterString();
+                List<Movie> found = dataBase.searchByTitle(keyWord);
+
+
+                if (found.isEmpty())
+                {
+                    System.out.println("No movies found.");
+                } else
+                {
+                    for (Movie movie : found)
+                    {
+                        System.out.println(movie);
+                    }
+                }
 
                 break;
             case 2:
                 System.out.print("Enter minumum review score (1 - 5): ");
                 numberReview = filterInt();
+                List<Movie> found = dataBase.searchByTitle(numberReview);
+
+
+                if (found.isEmpty())
+                {
+                    System.out.println("No movies found.");
+                } else
+                {
+                    for (Movie movie : found)
+                    {
+                        System.out.println(movie);
+                    }
+                }
                 break;
             case 3:
                 System.out.println("Add Movie");
