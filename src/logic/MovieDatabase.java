@@ -32,13 +32,19 @@ public class MovieDatabase
         }
     }
 
+    /**
+     * this method saves the movies that the user gives to the database.
+     *
+     * @throws IOException if the file path did not recognaised give an error.
+     */
+
     public void save() throws IOException
     {
         List<String> lines = new ArrayList<>();
 
         for (Movie movie : movies)
         {
-            lines.add(movie.getTitle()+";"+movie.getReview());         // فیلم رو به یه خط متن تبدیل کن: "Matrix;5"
+            lines.add(movie.getTitle()+";"+movie.getReview());
         }
 
         Files.write(filePath, lines);
