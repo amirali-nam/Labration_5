@@ -28,6 +28,21 @@ public class MovieDatabase
 
         return result;
     }
+    public List<Movie> searchByReview(int numberReview)
+    {
+        List<Movie> result = new ArrayList<>();
+
+        for(Movie movie : movies)
+        {
+            if(movie.getReview() >= numberReview)
+
+            {
+            result.add(movie);
+            }
+        }
+        return result;
+
+        }
 
 
 
