@@ -1,5 +1,6 @@
 package ui;
 
+import logic.MovieDatabase;
 import java.util.Scanner;
 
 public class MovieMenu
@@ -8,6 +9,11 @@ public class MovieMenu
     private String keyWord;
     private int numberReview;
     private Scanner sc = new Scanner(System.in);
+    private MovieDatabase dataBase;
+
+    public MovieMenu(MovieDatabase dataBase) {
+        this.dataBase = dataBase;
+    }
 
 
 

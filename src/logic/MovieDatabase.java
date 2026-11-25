@@ -1,7 +1,6 @@
 package logic;
 
 import model.Movie;
-
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -15,6 +14,11 @@ public class MovieDatabase
 
 
 
+    /**
+     * this is made for loading data into the database.
+     *
+     * @throws IOException this is tells if it didnt find the filepath.
+     */
     public void load() throws IOException
     {
         List<String> lines = Files.readAllLines(filePath);
@@ -26,6 +30,19 @@ public class MovieDatabase
             int review = Integer.parseInt(parts[1]);
             movies.add(new Movie(title, review));
         }
+    }
+
+    public void save() throws IOException
+    {
+        List<String> lines = new ArrayList<>();
+
+        for (Movie movie : movies)
+        {
+            lines.add(movie.getTitle()+";"+movie.getReview());         // فیلم رو به یه خط متن تبدیل کن: "Matrix;5"
+        }
+
+        Files.write(filePath, lines);
+
     }
 
     /**
