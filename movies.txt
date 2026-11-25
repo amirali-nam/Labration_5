@@ -1,1 +1,9 @@
- 
+Matrix;5
+The Shawshank Redemption;5
+Pulp Fiction;4
+Forrest Gump;4
+Seven;4
+The Usual Suspects;5
+Terminator 2 - Judgment Day;4
+The Equalizer;4
+Titanic;3
