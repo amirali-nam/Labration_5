@@ -2,7 +2,6 @@ package ui;
 
 import logic.MovieDatabase;
 import model.Movie;
-
 import java.io.IOException;
 import java.util.List;
 import java.util.Scanner;
@@ -28,6 +27,9 @@ public class MovieMenu
         {
             System.out.println("Could not read the movie file!!!");
         }
+        do {
+            askUser();
+        } while (choice != 4);
 
     }
 
@@ -117,7 +119,7 @@ public class MovieMenu
 
                 break;
             case 4:
-                System.out.println("Close program!");
+                System.out.println("Closing program!");
                 break;
 
         }
