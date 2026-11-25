@@ -17,6 +17,9 @@ public class MovieMenu
     private Scanner sc = new Scanner(System.in);
     private MovieDatabase dataBase;
 
+    /**
+     * this is the starter of the progrm it loads and saved the database and than runs the program.
+     */
     public void start()
     {
         try
@@ -34,13 +37,18 @@ public class MovieMenu
     }
 
 
-
+    /**
+     * this is just for making the variable and than we can use the methods in MovieDatabase.
+     * @param dataBase
+     */
     public MovieMenu(MovieDatabase dataBase) {
         this.dataBase = dataBase;
     }
 
 
-
+    /**
+     * this is a method that ask the user the questions and runs the program.
+     */
     public void askUser()
     {
         System.out.println("*** MOVIE DATABASE ***");
