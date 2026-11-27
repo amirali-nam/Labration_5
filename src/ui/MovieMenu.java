@@ -30,9 +30,11 @@ public class MovieMenu
         {
             System.out.println("Could not read the movie file!!!");
         }
-        do {
+        do
+        {
             askUser();
-        } while (choice != 4);
+        }
+        while (choice != 4);
 
     }
 
@@ -71,6 +73,8 @@ public class MovieMenu
                 System.out.print("Enter a key word: ");
                 sc.nextLine();
                 keyWord = filterString();
+                filterEmthy();
+
                 List<Movie> found = dataBase.searchByTitle(keyWord);
 
 
@@ -89,6 +93,7 @@ public class MovieMenu
             case 2:
                 System.out.print("Enter minumum review score (1 - 5): ");
                 numberReview = filterInt();
+
                 List<Movie> foundInt = dataBase.searchByReview(numberReview);
 
                 if (foundInt.isEmpty())
@@ -107,8 +112,15 @@ public class MovieMenu
                 sc.nextLine();
                 String title = filterString();
 
+                while(title.isEmpty())
+                {
+                    System.out.println("invalid option");
+                    title = filterString();
+                }
+
                 System.out.print("Review score (1-5): ");
                 int review = filterInt();
+
                 while (!(review>=1 && review<=5))
                 {
                     sc.nextLine();
@@ -182,5 +194,15 @@ public class MovieMenu
         }
         return choice;
     }
+    private String filterEmthy()
+    {
+        while(keyWord.isEmpty())
+        {
+            System.out.println("invalid option");
+            keyWord = filterString();
+        }
+        return keyWord;
+    }
+
 
 }

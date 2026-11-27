@@ -4,9 +4,8 @@ package model;
 
 public class Movie
 {
-    private String title;
-    private int review;
-
+    private final String title;
+    private final int review;
 
 
     public Movie(String title, int review)
